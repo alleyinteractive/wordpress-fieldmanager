@@ -191,6 +191,13 @@ class Fieldmanager_Select extends Fieldmanager_Options {
 			$('.fm-wrapper').on("fm_added_element fm_collapsible_toggle fm_activate_tab",".fm-item",function(){
 				$(".chosen-select:visible",this).chosen(chosenOpts)
 			});
+			// fm_displayif_toggle is triggered on the display-if wrapper itself,
+			// not on a descendant .fm-item, so it cannot use the delegated
+			// handler above. A type-ahead select that starts hidden is skipped
+			// by the :visible init below and must be initialized when shown.
+			$(document).on("fm_displayif_toggle",function(event){
+				$(".chosen-select:visible",event.target).chosen(chosenOpts)
+			});
 			$(".chosen-select:visible").chosen(chosenOpts);
 		});
 		</script>
