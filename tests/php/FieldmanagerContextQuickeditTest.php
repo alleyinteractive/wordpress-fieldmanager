@@ -37,6 +37,8 @@ class FieldmanagerContextQuickeditTest extends WP_UnitTestCase {
 
 		// Store the post ID.
 		$this->post_id = $this->post->ID;
+
+		wp_set_current_user( $this->factory->user->create( [ 'role' => 'administrator' ] ) );
 	}
 
 	/**
@@ -176,6 +178,16 @@ class FieldmanagerContextQuickeditTest extends WP_UnitTestCase {
 		$str = ob_get_clean();
 
 		$this->assertDoesNotMatchRegularExpression( '/<\/h4>/', $str );
+	}
+
+	public function test_ajax_form_requires_edit_access_to_the_post() {
+		$base = new Fieldmanager_TextField( array( 'name' => 'base_field' ) );
+		$data = rand_str();
+
+		$this->assertStringContainsString( 'value="' . $data . '"', $this->_get_html_for( $base, $data ) );
+
+		wp_set_current_user( $this->factory->user->create( [ 'role' => 'subscriber' ] ) );
+		$this->assertSame( '', $this->_get_html_for( $base ) );
 	}
 
 	public function test_context_save() {
