@@ -639,6 +639,10 @@ a.fm-delete:hover {
 
 .fm-file-detail h4 {
 	margin: 0;
+	/* Long filenames must wrap instead of pushing the edit/remove
+	   buttons out of a narrow (e.g. sidebar) meta box. */
+	word-break: break-word;
+	overflow-wrap: anywhere;
 }
 
 .fm-file-type {
