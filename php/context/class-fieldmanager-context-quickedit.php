@@ -188,6 +188,10 @@ class Fieldmanager_Context_QuickEdit extends Fieldmanager_Context_Storable {
 			return;
 		}
 
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+
 		$this->fm->data_type = 'post';
 		$this->fm->data_id   = $post_id;
 		$post_type           = get_post_type( $post_id );
