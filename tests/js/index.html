@@ -187,6 +187,19 @@
 			</div>
 			<span class="test-renumber fmjs-collapsible-handle"></span>
 		</div><!-- #renumbered-group -->
+
+		<div id="label-macro-text" class="fm-group">
+			<h4 class="fm-label-with-macro" data-label-format="&lt;em&gt;Item:&lt;/em&gt; %s" data-label-token=".fm-element:input">Default</h4>
+			<input class="fm-element" value="&lt;b&gt;Q&amp;amp;A&lt;/b&gt; $&amp;" />
+		</div><!-- #label-macro-text -->
+
+		<div id="label-macro-select" class="fm-group">
+			<h4 class="fm-label-with-macro" data-label-format="Item: %s" data-label-token=".fm-element:input">Default</h4>
+			<select class="fm-element">
+				<option value="">None</option>
+				<option value="1" selected>&lt;b&gt;One&lt;/b&gt;</option>
+			</select>
+		</div><!-- #label-macro-select -->
 	</div><!-- #qunit-fixture -->
 
 </body>
