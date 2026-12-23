@@ -124,4 +124,15 @@
 		assert.equal( $( '[name="mytest[2][mysubtest][0]"]' ).text(), 'Delta', "Corresponding name attributes and text values in the reordered top-level group" );
 	});
 
+	QUnit.test( 'Label macros', function( assert ) {
+		var $textLabel = $( '#label-macro-text .fm-label-with-macro' );
+		assert.equal( $textLabel.text(), 'Item: <b>Q&amp;A</b> $&', "Field value is shown as typed" );
+		assert.equal( $textLabel.find( 'b' ).length, 0, "Field value is not parsed as HTML" );
+		assert.equal( $textLabel.find( 'em' ).length, 1, "HTML in the label format is kept" );
+
+		var $selectLabel = $( '#label-macro-select .fm-label-with-macro' );
+		assert.equal( $selectLabel.text(), 'Item: <b>One</b>', "Option text is shown as is" );
+		assert.equal( $selectLabel.find( 'b' ).length, 0, "Option text is not parsed as HTML" );
+	});
+
 })( window.QUnit, window.jQuery );

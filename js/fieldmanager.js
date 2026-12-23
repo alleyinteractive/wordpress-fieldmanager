@@ -38,6 +38,12 @@ var init_sortable = function() {
 	} );
 }
 
+var escape_html = function( text ) {
+	return text.replace( /[&<>"']/g, function( character ) {
+		return '&#' + character.charCodeAt( 0 ) + ';';
+	} );
+}
+
 var init_label_macros = function() {
 	// Label macro magic.
 	$( '.fm-label-with-macro' ).each( function( label ) {
@@ -58,7 +64,9 @@ var init_label_macros = function() {
 						token = $src.val();
 					}
 					if ( token.length > 0 ) {
-						$label.html( $label.data( 'label-format' ).replace( '%s', token ) );
+						$label.html( $label.data( 'label-format' ).replace( '%s', function() {
+							return escape_html( token );
+						} ) );
 					} else {
 						$label.html( $label.data( 'label-original' ) );
 					}
