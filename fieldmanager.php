@@ -665,3 +665,17 @@ class FM_Developer_Exception extends Exception { }
  * @package Fieldmanager
  */
 class FM_Validation_Exception extends Exception { }
+
+/**
+ * Initialize fields in the block editor's Meta Boxes panel.
+ */
+function fm_enqueue_block_editor_script() {
+	$screen = get_current_screen();
+
+	if ( ! $screen || ! $screen->is_block_editor() || ! wp_script_is( 'fieldmanager_script', 'enqueued' ) ) {
+		return;
+	}
+
+	fm_add_script( 'fm_block_editor', 'js/fieldmanager-block-editor.js', array( 'jquery', 'wp-data', 'fieldmanager_script' ), FM_VERSION, true );
+}
+add_action( 'admin_enqueue_scripts', 'fm_enqueue_block_editor_script', 20 );
