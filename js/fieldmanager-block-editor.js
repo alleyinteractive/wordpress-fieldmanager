@@ -8,6 +8,8 @@
 	var PANEL_SELECTOR = '.edit-post-layout__metaboxes';
 	var MAX_FRAMES = 30;
 	var IFRAME_SUFFIX = '_ifr';
+	var IFRAME_SELECTOR = 'iframe[id$="' + IFRAME_SUFFIX + '"]';
+	var POSTBOX_HANDLE_SELECTOR = '.postbox-header, .hndle, .handlediv';
 
 	function isPanelOpen() {
 		var prefs = wp.data.select( 'core/preferences' );
@@ -32,8 +34,9 @@
 		initVisibleFields();
 	}
 
-	// A moved iframe loads a blank document, but TinyMCE keeps the old one.
-	function restartEditorIfStale( iframe ) {
+	// A moved iframe loads a blank document, but TinyMCE keeps the old one. If the
+	// iframe is hidden, wait for it to show, up to `framesLeft` frames.
+	function restartEditorIfStale( iframe, framesLeft ) {
 		var id = iframe.id.slice( 0, -IFRAME_SUFFIX.length );
 		var editor = window.tinymce && window.tinymce.get( id );
 		var textarea = document.getElementById( id );
@@ -43,9 +46,17 @@
 			! editor.initialized ||
 			! textarea ||
 			! textarea.classList.contains( 'fm-richtext' ) ||
-			editor.getDoc() === iframe.contentDocument ||
-			0 === iframe.getClientRects().length
+			editor.getDoc() === iframe.contentDocument
 		) {
+			return;
+		}
+
+		if ( 0 === iframe.getClientRects().length ) {
+			if ( framesLeft > 0 ) {
+				window.requestAnimationFrame( function() {
+					restartEditorIfStale( iframe, framesLeft - 1 );
+				} );
+			}
 			return;
 		}
 
@@ -59,8 +70,26 @@
 		var target = event.target;
 
 		if ( target instanceof HTMLIFrameElement && target.id.slice( -IFRAME_SUFFIX.length ) === IFRAME_SUFFIX ) {
-			restartEditorIfStale( target );
+			restartEditorIfStale( target, 0 );
 		}
+	}, true );
+
+	// An iframe that reloads inside a closed box is skipped above, and Fieldmanager
+	// skips its field on open because it still has the started class. Check the box
+	// after a header click. WordPress fires its toggle event through jQuery only.
+	document.addEventListener( 'click', function( event ) {
+		var target = event.target;
+		var box = target instanceof Element && target.closest( POSTBOX_HANDLE_SELECTOR ) && target.closest( '.postbox' );
+
+		if ( ! box ) {
+			return;
+		}
+
+		window.requestAnimationFrame( function() {
+			Array.prototype.forEach.call( box.querySelectorAll( IFRAME_SELECTOR ), function( iframe ) {
+				restartEditorIfStale( iframe, MAX_FRAMES );
+			} );
+		} );
 	}, true );
 
 	var wasOpen = isPanelOpen();
