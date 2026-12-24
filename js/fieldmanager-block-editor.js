@@ -80,9 +80,10 @@
 		}
 	}, true );
 
-	// An iframe that reloads inside a closed box is skipped above, and Fieldmanager
-	// skips its field on open because it still has the started class. Check the box
-	// after a header click. WordPress fires its toggle event through jQuery only.
+	// Fieldmanager does not start sortable fields when a box opens. It also skips a
+	// rich text field whose iframe reloaded inside a closed box, because the field
+	// still has the started class. Check the box after a header click. WordPress
+	// fires its toggle event through jQuery only.
 	document.addEventListener( 'click', function( event ) {
 		var target = event.target;
 		var box = target instanceof Element && target.closest( POSTBOX_HANDLE_SELECTOR ) && target.closest( '.postbox' );
@@ -95,6 +96,7 @@
 			Array.prototype.forEach.call( box.querySelectorAll( IFRAME_SELECTOR ), function( iframe ) {
 				restartEditorIfStale( iframe, MAX_FRAMES );
 			} );
+			initVisibleFields();
 		} );
 	}, true );
 
