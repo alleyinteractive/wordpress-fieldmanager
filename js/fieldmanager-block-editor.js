@@ -3,6 +3,10 @@
  *
  * Fieldmanager skips fields that are not visible. The block editor panel is a
  * React component, so it fires none of the events Fieldmanager listens for.
+ *
+ * This relies on WordPress internals: the `metaBoxesMainIsOpen` preference in
+ * `core/edit-post` and the `.edit-post-layout__metaboxes` panel class. Tested on
+ * WordPress 7.0.9 and 7.2. Check both if WordPress renames them.
  */
 ( function( $, wp ) {
 	var PANEL_SELECTOR = '.edit-post-layout__metaboxes';
@@ -80,10 +84,10 @@
 		}
 	}, true );
 
-	// Fieldmanager does not start sortable fields when a box opens. It also skips a
-	// rich text field whose iframe reloaded inside a closed box, because the field
-	// still has the started class. Check the box after a header click. WordPress
-	// fires its toggle event through jQuery only.
+	// Fieldmanager does not start colorpicker or sortable fields when a box opens.
+	// It also skips a rich text field whose iframe reloaded inside a closed box,
+	// because the field still has the started class. Check the box after a header
+	// click. WordPress fires its toggle event through jQuery only.
 	document.addEventListener( 'click', function( event ) {
 		var target = event.target;
 		var box = target instanceof Element && target.closest( POSTBOX_HANDLE_SELECTOR ) && target.closest( '.postbox' );
