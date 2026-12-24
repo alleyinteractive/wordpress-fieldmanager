@@ -106,6 +106,7 @@
 
 	var wasOpen = isPanelOpen();
 
+	// Runs on every store change. The check is a single preference lookup, so it is cheap.
 	wp.data.subscribe( function() {
 		var isOpen = isPanelOpen();
 
