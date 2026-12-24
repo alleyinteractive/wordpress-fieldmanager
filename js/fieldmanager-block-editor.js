@@ -17,7 +17,13 @@
 	}
 
 	function initVisibleFields() {
-		$( document ).trigger( 'fm_collapsible_toggle' ).trigger( 'fm_activate_tab' );
+		$( document ).trigger( 'fm_collapsible_toggle' );
+
+		// Each `fm_activate_tab` adds a handler for every hidden sortable, so only
+		// trigger it when a visible sortable still needs to start.
+		if ( $( '.fmjs-sortable:visible' ).not( '.ui-sortable' ).length ) {
+			$( document ).trigger( 'fm_activate_tab' );
+		}
 	}
 
 	// The store changes before React removes the `hidden` attribute.
